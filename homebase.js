@@ -19,7 +19,7 @@ function render(){
  const old=$('[data-form=book]'), draft=old?Object.fromEntries(new FormData(old)):{};
  const s=state.student, staff=state.staff;
  $('#app').hidden=false;$('#app').classList.toggle('staff',staff);$('#who').innerHTML=((staff||s)?button('logout','로그아웃'):button('student-login','로그인'))+(s&&!staff?button('profile','내 정보 변경'):'')+button('refresh','새로고침')+`<span class="identity">${staff?'교사·관리자':s?esc(s.name)+' · '+esc(s.number):'학생 화면 · 비로그인'}</span>`;
- $('#staffMenu').innerHTML=staff?`<strong>교사 관리</strong>${button('accounts','학생 계정 관리')}${button('limit','월 최대 신청 교시 변경')}${button('devices','전자기기 설정')}${state.admin?button('reset','잔여 교시 재계산'):''}`:'';
+ $('#staffMenu').innerHTML=staff?`<strong>교사 관리</strong>${button('accounts','학생 계정 관리')}${button('limit','월 최대 신청 교시 변경')}${button('devices','전자기기 설정')}${state.admin?button('reset','잔여 교시 초기화'):''}`:'';
  $('#studentSide').hidden=staff;$('#staffPanel').hidden=!staff;$('#mapPanel').hidden=staff&&!staffMap;
  if(!staff){
  $('#bookings').innerHTML=s?(todayRows().map(b=>`<article class="hb-booking"><strong>${b.seat}번 · 야자 ${b.period}교시</strong><span>${b.status==='cancelled'?'취소 (-1교시)':b.status==='removed'?'교사 삭제 (0교시)':b.completed?'이용 완료':'신청 확정'} · 전자기기 ${b.device?'사용':'미사용'}</span>${b.status==='active'&&!b.started?button('cancel','취소',b.id):''}</article>`).join('')||'<p>오늘 신청 내역이 없습니다.</p>'):'<p>로그인이 필요합니다.</p>';
@@ -54,7 +54,7 @@ async function act(a,id){
  if(a==='account-new'||a==='account-edit')return accountForm(id);
  if(a==='seat'){edit(`<h2>자리 상태 변경</h2><label>자리<select name="seat">${state.seats.map(s=>`<option>${s.id}</option>`).join('')}</select></label><label>상태<select name="status"><option value="open">개방</option><option value="closed">미개방</option><option value="sleep">졸린사람용</option></select></label><button>저장</button>`);$('#editForm').dataset.kind='seat';return}
  if(a==='limit'){edit(`<h2>월 최대 신청 가능 교시</h2><p>이미 차감된 교시는 유지합니다.</p>${input('periodLimit','월 최대 교시',state.limit,'number')}<button>전체 학생 한도 변경</button>`);$('#editForm').dataset.kind='limit';return}
- const text={cancel:'학생 취소 시 1교시를 돌려받지 못합니다. 취소할까요?',remove:'이번 주 이용 완료 조건을 확인한 후 이 교시를 삭제하고 1교시 차감을 제외합니다. 계속할까요?',reset:'이번 달 한도에서 기존 차감 교시를 제외하여 잔여 교시를 재계산합니다. 계속할까요?','account-delete':'학생 계정을 삭제(비활성화)할까요?'}[a];
+ const text={cancel:'학생 취소 시 1교시를 돌려받지 못합니다. 취소할까요?',remove:'이번 주 이용 완료 조건을 확인한 후 이 교시를 삭제하고 1교시 차감을 제외합니다. 계속할까요?',reset:'이번 달 한도에서 기존 차감 교시를 제외하여 잔여 교시를 초기화합니다. 계속할까요?','account-delete':'학생 계정을 삭제(비활성화)할까요?'}[a];
  if(text&&confirm(text)){const r=await api(a,{id});msg(r.message);if($('#editor').open)$('#editor').close();await load();if(a==='account-delete')await accountList()}
 }
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b||busy)return;busy=true;try{await act(b.dataset.act,b.dataset.id)}catch(x){fail(`${b.dataset.act==='pick'?b.dataset.id+'번 자리 조회 실패':b.textContent.trim()}: ${x.message}`)}finally{busy=false}});
