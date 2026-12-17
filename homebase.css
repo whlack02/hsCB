@@ -6,3 +6,19 @@
 .hb .seat-wrap.seat-selected{z-index:20}.hb .seat-wrap.seat-selected .seat-tip{display:block}.hb .seat-tip label,.hb .seat-tip select{display:block;width:100%;margin-bottom:4px}
 
 .hb #seats .seat-wrap:not(.seat-selected) .seat-tip{display:none}.hb .quota{font-size:1.5em;font-weight:750;color:#a94a00}.hb .seat-device button[aria-pressed=true]{background:#B699F2;color:#23143e}
+
+.hb .floor{height:clamp(480px,80vw,600px);max-width:550px}.layout-desk{position:absolute;background:#eff0f7;border:2px solid #65759b;border-radius:9px}.layout-desk:nth-child(-n+4){left:4%;width:37%;height:10%;clip-path:polygon(10% 0,90% 0,100% 100%,0 100%)}.desk-1{top:10%;height:16%!important}.desk-2{top:41%}.desk-3{top:61%}.desk-4{top:80%;height:12%!important}.layout-desk:nth-child(n+5){left:67%;width:16%;height:17%;border-radius:4px}.desk-5{top:6%}.desk-6{top:23%}.desk-7{top:40%}.desk-8{top:57%}#assignGroups{max-height:45vh;overflow:auto}#assignGroups details button{margin:3px}
+.hb .floor .seat-wrap[data-seat="1"]{left:22%;top:5%;right:auto;transform:translate(-50%,-50%)}
+.hb .floor .seat-wrap[data-seat="2"]{left:22%;top:30%;right:auto;transform:translate(-50%,-50%)}
+.hb .floor .seat-wrap[data-seat="3"]{left:22%;top:38%;right:auto;transform:translate(-50%,-50%)}
+.hb .floor .seat-wrap[data-seat="4"]{left:22%;top:57%;right:auto;transform:translate(-50%,-50%)}
+.hb .floor .seat-wrap[data-seat="5"]{left:22%;top:76%;right:auto;transform:translate(-50%,-50%)}
+.hb .floor .seat-wrap[data-seat="6"]{left:22%;top:96%;right:auto;transform:translate(-50%,-50%)}
+.hb .floor .seat-wrap[data-seat="7"]{left:60%;top:14%;right:auto;transform:translate(-50%,-50%)}
+.hb .floor .seat-wrap[data-seat="8"]{left:60%;top:31%;right:auto;transform:translate(-50%,-50%)}
+.hb .floor .seat-wrap[data-seat="9"]{left:60%;top:65%;right:auto;transform:translate(-50%,-50%)}
+.hb .floor .seat-wrap[data-seat="10"]{left:91%;top:14%;right:auto;transform:translate(-50%,-50%)}
+.hb .floor .seat-wrap[data-seat="11"]{left:91%;top:31%;right:auto;transform:translate(-50%,-50%)}
+.hb .floor .seat-wrap[data-seat="12"]{left:91%;top:48%;right:auto;transform:translate(-50%,-50%)}
+.hb .floor .seat-wrap[data-seat="13"]{left:91%;top:65%;right:auto;transform:translate(-50%,-50%)}
+.hb .seat-wrap[data-seat="13"] .seat-tip{left:auto;right:0;transform:none}
